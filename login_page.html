@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name=”renderer” content=”webkit”>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>人民邮电出版社</title>
+    
+<link rel="stylesheet" href="/static/plugins/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/static/portal/css/iconfont.css">
+<link rel="stylesheet" href="/static/portal/css/font.css">
+<link rel="stylesheet" href="/static/portal/css/common.css">
+<link rel="stylesheet" href="/static/portal/css/login.css">
+
+
+<script type="text/javascript" src="/static/portal/js/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="/static/portal/js/jquery-migrate-3.4.0.min.js"></script>
+
+</head>
+<body>
+<!-- header -->
+<div class="container_fluid bg-white">
+    <div class="container header">
+        <div class="row">
+            <div class="col-md-2 col-sm-2 col-xs-4">
+                <a class="logo" href="/">
+                    <img src="/static/portal/img/logo.png" alt="人民邮电出版社">
+                </a>
+            </div>
+            <div class="col-md-2 col-sm-2 col-xs-4 pull-right">
+                <a class="home" href="/">返回首页</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- content -->
+<div class="container content">
+    <div class="row">
+        <div class="col-md-4 col-sm-6 col-xs-12 col-md-offset-4 col-sm-offset-3">
+            <div class="user login">
+                <h1>会员登录</h1>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="icon iconfont icon-yonghuming"></i></span>
+                        <input name="username" type="text" class="form-control user_phone" placeholder="用户名/手机号"
+                               maxlength="11"
+                               onkeyup="this.value=this.value.replace(/\D/g,'')"
+                               onafterpaste="this.value=this.value.replace(/\D/g,'')" onblur="phoneVer(this)">
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="icon iconfont icon-mima"></i></span>
+                        <input name="password" type="password" class="form-control user_password" placeholder="密码"
+                               onblur="passwordVer(this)">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 col-sm-8 col-xs-8">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="icon iconfont icon-verify"></i></span>
+                                <input name="verifyCode" type="text" class="form-control user_ver" placeholder="验证码"
+                                       maxlength="5"
+                                       onblur="verNull(this)">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4 col-xs-4">
+                            <div class="input_img"><img class="verCodeImg" src="" onclick="verCode(this)"></div>
+                        </div>
+                    </div>
+                    <div class="input_submit">
+                        <p><a class="get_password" href="javascript:void(0);">忘记密码?</a></p>
+                        <p>
+                            <button type="button" class="btn btn_submit" id="loginBtn">登录</button>
+                        </p>
+                        <p class="reg_line"><a href="/reg">立即注册</a></p>
+                    </div>
+                </form>
+                <div class="ditch">
+                    <div class="ditch_title">
+                        <span>第三方账号登录</span>
+                    </div>
+                    <div class="ditch_text">
+                        <a class="wx_btn"
+                           href="https://open.weixin.qq.com/connect/qrconnect?appid=wxef94d549250b45f7&redirect_uri=https%3A%2F%2Fwww.ptpress.com.cn%2Flogin%2FwechatLoginNew&response_type=code&scope=snsapi_login&state=STATE#wechat_redirect"><i
+                                class="icon iconfont icon-weixin1"></i></a>
+                        <a title="人邮通行证" class="btn_other" target="_blank"
+                           href="http://cas.ptpress.cn/oauth2.0/authorize?response_type=code&client_id=1002&redirect_uri=http%3a%2f%2fwww.ptpress.com.cn%2fcasHandler%2fpubCloudLogin">
+                            <img src="/static/images/tomcat-logo.png"/>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 微信登录 -->
+                <div class="wx_dia">
+                    <span class="icon iconfont icon-close wx_closed"></span>
+                    <div class="wx_con">
+                        <div class="wx_img">
+                            <img src="/static/portal/img/wx.jpg">
+                        </div>
+                        <p>请使用微信扫描二维码登录</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- dialog -->
+<div class="dialog">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 col-sm-6 col-xs-12 col-md-offset-4 col-sm-offset-3">
+                <div class="user login reg lost">
+                    <span class="icon iconfont icon-close closed"></span>
+                    <h1>找回密码</h1>
+                    <form id="lostForm">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="icon iconfont icon-yonghuming"></i></span>
+                            <input name="phoneNum" type="text" class="form-control user_name" id="phone_reg" placeholder="用户名/手机号"
+                                   maxlength="11"
+                                   onkeyup="this.value=this.value.replace(/\D/g,'')"
+                                   onafterpaste="this.value=this.value.replace(/\D/g,'')" onblur="phoneVer(this)">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="icon iconfont icon-mima"></i></span>
+                            <input name="password" type="password" class="form-control user_pass" placeholder="请输入新密码"
+                                   onblur="passwordVer(this)">
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="icon iconfont icon-mima"></i></span>
+                            <input type="password" class="form-control user_confirmPwd" placeholder="再次输入新密码"
+                                   onblur="passwordVerAgain(this)">
+                        </div>
+                        
+                        <div class="row">
+                            <div style="margin: 10px auto;" id="captcha_div"></div> <!-- 验证码容器元素定义 -->
+                            
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8 col-xs-8">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="icon iconfont icon-yanzhengma"></i></span>
+                                    <input name="dynamicCode" type="text" class="form-control user_dyCode"
+                                           placeholder="手机动态码"
+                                           maxlength="4"
+                                           onkeyup="this.value=this.value.replace(/\D/g,'')"
+                                           onafterpaste="this.value=this.value.replace(/\D/g,'')"
+                                           onblur="codeNull(this)">
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-sm-4 col-xs-4">
+                                <div class="input_img">
+                                    <button type="button" class="btn btn_code user_code_btn" id="TencentCaptcha"  data-appid="2038176445" data-cbfn="getPhoneCode" disabled>
+                                        获取动态码
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="input_submit">
+                            <p>
+                                <button type="button" class="btn btn_submit" id="lostSubmit">完成</button>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 提示窗口 -->
+<div class="model">
+    <div class="mod_text">
+        <span class="icon iconfont icon-close"></span>
+        <div class="mod_header">提示</div>
+        <div class="mod_content">
+            提示信息
+        </div>
+        <div class="mod_submit">
+            <button class="btn btn-info" type="button">确定</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="/static/portal/js/login.js"></script>
+
+<script src="https://turing.captcha.gtimg.com/TCaptcha.js"></script>
+<script type="text/javascript">
+    /*
+        var captchaIns;
+        initNECaptcha({
+            element: '#captcha_div',
+            captchaId: '22a0038147704c49b00278c766565d7c',
+            mode: 'popup',
+            width: '320px',
+            onReady: function (instance) {
+            },
+            onVerify: function (err, data) {
+                getPhoneCode(data.validate);
+            }
+        }, function (instance) {
+            captchaIns = instance
+        }, function (err) {
+        })
+
+        // 监听button的点击事件，弹出验证码
+        document.getElementById('j-popup').addEventListener('click', function (event) {
+            event.preventDefault();
+            var name = phoneVer('.user_name');
+            if (name) {
+                captchaIns.popUp();
+            }
+        });*/
+
+    $(function () {
+        //微信登录
+//    $('.wx_btn').hover(function () {
+//      $('.user.login').addClass('wx_hover');
+//    });
+//    $(document).on('click','.wx_closed',function () {
+//      $('.user.login').removeClass('wx_hover');
+//    });
+
+        $('#phone_reg').bind('input propertychange', function () {
+            var name = phoneVer('.user_name');
+            if (name) {
+                $("#TencentCaptcha").removeAttr("disabled");
+            } else {
+                $("#TencentCaptcha").attr("disabled", "disabled");
+            }
+        });
+
+
+        if ('' != '') {
+            $('.mod_content').text('您已登录，不可以重复登录！');
+            $('.model').fadeIn();
+            $('.model button,.model span.icon-close').on('click', function () {
+                $('.model').fadeOut();
+                window.location.href = '/';
+            });
+        }
+
+        //登录
+        $('#loginBtn').on('click', function () {
+            var name = phoneVer('.user_phone');
+            var pass = passwordVer('.user_password');
+            var yzm = verNull('.user_ver');
+            if (name && pass && yzm) {
+                $.ajax({
+                    type: 'post',
+                    url: '/login',
+                    data: $('#loginForm').serialize(),
+                    dataType: 'json',
+                    success: function (res) {
+                        if (res.success) {
+                            window.location.href = res.data;
+                        } else {
+                            $('.mod_content').text(res.msg);
+                            $('.model').fadeIn();
+                            $('.model button,.model span.icon-close').on('click', function () {
+                                $('.model').fadeOut();
+                                $('.verCodeImg').attr('src', '/kaptcha.jpg?v=' + Math.random());
+                            });
+                        }
+                    }
+                });
+            }
+        });
+
+        //找回密码
+        $('#lostSubmit').on('click', function () {
+            var name = phoneVer('.user_name');
+            var pass = passwordVer('.user_pass');
+            var password = passwordVerAgain('.user_confirmPwd');
+            var yzm = codeNull('.user_verAgin');
+            var code = codeNull('.user_dyCode');
+            if (name && pass && password && yzm && code) {
+                $.ajax({
+                    type: 'post',
+                    url: '/password/reset',
+                    data: $('#lostForm').serialize(),
+                    dataType: 'json',
+                    success: function (res) {
+                        $('.mod_content').text(res.msg);
+                        $('.model').fadeIn();
+                        $('.model button,.model span.icon-close').on('click', function () {
+                            $('.model').fadeOut();
+                            if (res.success) {
+                                $('.dialog').hide();
+                                $('.verCodeImg').attr('src', '/kaptcha.jpg?v=' + Math.random());
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    });
+
+    /** 获取动态码 **/
+    function getPhoneCode(res) {
+        if (res.ret === 0) {
+            var name = phoneVer('.user_name');
+            //var yzm = verNull('.user_verAgin');
+            if (name) {
+                $.ajax({
+                    url: '/password/dynamicCode',
+                    data: {
+                        phoneNum: $('.user_name').val(),
+                        ticket: res.ticket,
+                        randStr: res.randstr
+                    },
+                    success: function (r) {
+                        if (r.success) {
+                            phoneCode('.user_code_btn');
+                            //  captchaIns && captchaIns.refresh();
+                        } else {
+                            $('.mod_content').text(r.msg);
+                            $('.model').fadeIn();
+                            $('.model button,.model span.icon-close').off('click').on('click', function () {
+                                $('.model').fadeOut();
+                            });
+                        }
+                        //  captchaIns && captchaIns.refresh();
+                    }
+                });
+            }
+        }
+    }
+</script>
+</body>
+</html>
